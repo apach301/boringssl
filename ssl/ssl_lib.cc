@@ -3059,7 +3059,7 @@ int SSL_clear(SSL *ssl) {
     return 0;
   }
 
-  if (SSL_is_dtls(ssl) && (SSL_get_options(ssl) & SSL_OP_NO_QUERY_MTU)) {
+  if (ssl->d1 != NULL && SSL_is_dtls(ssl) && (SSL_get_options(ssl) & SSL_OP_NO_QUERY_MTU)) {
     ssl->d1->mtu = mtu;
   }
 
